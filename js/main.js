@@ -6,10 +6,10 @@ const dau=$('#dau'),san=$('.san'),dem=$('.dem'),bay=$('.bay'),hop=$('.hop'),tay=
 function do1(){vw=innerWidth;vh=san.offsetHeight;D=dau.offsetHeight-vh;const T=$('.tu');
   G=O.map((e,i)=>{const n=$('.nhan',H[i]),w=e.offsetWidth,h=e.offsetHeight,x=e.offsetLeft+w/2,y=e.offsetTop+h/2;return{dx:n.offsetLeft+n.offsetWidth/2-x,dy:T.offsetTop+H[i].offsetTop+n.offsetHeight/2-y,s:Math.min(.9,n.offsetHeight*1.5/h)}});
   /* đầu ngón tay chạm đúng nút gửi */
-  const g=$('#gui'),k=$('img',tay);if(k){const w=vw<=900?Math.min(vw*.52,300):Math.min(vw*.25,vh*.52);tay.style.width=w+'px';let x=0,y=0,q=g;while(q&&q!==hop){x+=q.offsetLeft;y+=q.offsetTop;q=q.offsetParent}
-    x+=hop.offsetLeft-hop.offsetWidth/2+g.offsetWidth/2;y+=hop.offsetTop-hop.offsetHeight/2+g.offsetHeight*.62;tay.style.left=x-w*NGON[0]+'px';tay.style.top=y-w*NGON[1]+'px'}
+  const g=$('#gui'),k=$('img',tay);if(k){let x=0,y=0,q=g;while(q&&q!==hop){x+=q.offsetLeft;y+=q.offsetTop;q=q.offsetParent}
+    x+=hop.offsetLeft-hop.offsetWidth/2+g.offsetWidth/2;y+=hop.offsetTop-hop.offsetHeight/2+g.offsetHeight*.62;/* đủ dài để cổ tay luôn chạm mép dưới màn hình */const w=Math.max(Math.min(vw*.25,vh*.52),(vh-y+30)/1.6);tay.style.width=w+'px';tay.style.left=x-w*NGON[0]+'px';tay.style.top=y-w*NGON[1]+'px'}
   ve()}
-const NGON=[.4,.03];
+const NGON=[.157,.012];
 function ve(){const p=kep(scrollY/D);if(scrollY>D+vh)return;
   const a=em(kep(p/.4));hop.style.transform=`translate(-50%,-50%) translate3d(${-qx*6}px,${-a*vh*.5}px,0) scale(${1-a*.35})`;hop.style.opacity=1-kep((p-.12)/.26);hop.style.visibility=p>.4?'hidden':'';
   tay.style.transform=`translate3d(${-qx*10}px,${ra(kep(p/.3))*vh*1.05-qy*4}px,0)`;
